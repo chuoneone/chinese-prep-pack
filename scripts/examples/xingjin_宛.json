@@ -1,0 +1,11 @@
+{
+  "center": "宛",
+  "centerName": "",
+  "words": [
+    { "word": "腕", "hasCenter": true, "radicalHint": "月部 → 跟身體部位有關", "decomposition": "月＋宛 → 腕", "sentence": "我把手錶戴在左（）上。", "illustrationHint": "戴在手腕上的手錶", "image": null },
+    { "word": "惋", "hasCenter": true, "radicalHint": "忄部 → 跟心情有關", "decomposition": "忄＋宛 → 惋", "sentence": "比賽輸了，他感到很（）惜。", "illustrationHint": "低頭難過的小男孩", "image": null },
+    { "word": "婉", "hasCenter": true, "radicalHint": "女部 → 跟女性有關", "decomposition": "女＋宛 → 婉", "sentence": "姊姊說話語氣很（）轉。", "illustrationHint": "溫柔說話的女孩", "image": null },
+    { "word": "碗", "hasCenter": true, "radicalHint": "石部 → 跟石頭或瓷器有關", "decomposition": "石＋宛 → 碗", "sentence": "我用（）盛裝熱騰騰的白飯。", "illustrationHint": "一碗白飯", "image": null },
+    { "word": "宛", "hasCenter": true, "radicalHint": "宀部 → 跟房屋或覆蓋有關", "decomposition": "宀＋夗 → 宛", "sentence": "這朵雲（）如一隻大白兔。", "illustrationHint": "像兔子的白雲", "image": null }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "下雨天真好",
+  "words": [
+    { "text": "熹微", "definition": "天剛亮，太陽光還很微弱的樣子。", "sentence": "早上熹微的光線照進房間。", "quizSentence": "早上天還沒全亮，我在熹微的晨光中看著媽媽的臉。", "image": null },
+    { "text": "啟蒙", "definition": "教導初學者最基礎的知識或技能。", "sentence": "老師是我的啟蒙老師，教我讀書。", "quizSentence": "他是教我認字的啟蒙老師，我永遠記得他說話的樣子。", "image": null },
+    { "text": "駐足", "definition": "停下腳步不走了。", "sentence": "我在路邊駐足看小貓玩耍。", "quizSentence": "路上的櫻花好美，很多人忍不住駐足拍照，不想離開。", "image": null },
+    { "text": "長工", "definition": "長期被老闆請來幫忙工作的工人。", "sentence": "以前家裡請了長工來幫忙種田。", "quizSentence": "爺爺小時候家裡有田，請了一位長工每天幫忙種稻。", "image": null },
+    { "text": "黃梅天", "definition": "農曆四、五月梅子變黃時一直下雨的季節。", "sentence": "黃梅天的時候到處都溼答答的。", "quizSentence": "每年到了黃梅天，雨一直下，衣服晾了好幾天都不會乾。", "image": null }
+  ],
+  "sections": ["flashcard", "defChoice", "vocabMatch", "vocabQuiz"]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "下雨天，真好",
+  "author": "琦君",
+  "perPage": 6,
+  "panels": [
+    { "image": "img/panel01.png", "text": "一清早，掀開窗簾看看，\n窗上已撒滿了水珠。" },
+    { "image": "img/panel02.png", "text": "啊，好極了！" }
+  ]
+}

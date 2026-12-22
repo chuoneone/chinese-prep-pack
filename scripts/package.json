@@ -1,0 +1,10 @@
+{
+  "name": "chinese-prep-pack-scripts",
+  "private": true,
+  "type": "module",
+  "description": "國文備課包：字族文、形近字、詞彙教材、課文漫畫的排版腳本",
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "docx": "^9.0.0"
+  }
+}
