@@ -30,7 +30,18 @@
 
 Agent 會先列出要做的字族字、形近字組、詞彙和漫畫分格給你確認，確認後再產生檔案。只要其中一樣也可以：「幫我把『喜』做成字族文學習單」。
 
-插圖可選：Agent 有生圖工具就會畫，沒有就留白（漫畫一定要圖）。
+## 插圖怎麼來
+
+Agent 會先問你要用哪一種，沒裝的話會帶你安裝：
+
+| 方式 | 需要 |
+|---|---|
+| Antigravity CLI（agy） | Google 帳號 |
+| Codex CLI | ChatGPT 帳號 |
+| Google Flow CLI（非官方工具） | Google 帳號、Chrome 或 Edge |
+| 都不用：AI 用 emoji＋SVG 畫 | 不用安裝、不花額度，圖比較簡單 |
+
+為了省額度，詞彙圖會一次生 6 格拼圖再自動裁開，12 個詞只要生 2 張。詳細做法見 [references/images.md](references/images.md)。完全不要圖也可以（漫畫除外）。
 
 ## 自己跑腳本
 

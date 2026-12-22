@@ -35,7 +35,11 @@ npm install
    - 漫畫：分成幾格、每格放哪段原文
    老師只要其中幾樣，就只做那幾樣。
 3. **寫 JSON**：在輸出資料夾建 `_data/`，每份教材一個 JSON（格式見 content-rules.md，範例在 `scripts/examples/`）。
-4. **插圖（可選）**：用手邊的生圖工具依 content-rules.md 的提示產圖，存在 `_data/img/`，路徑寫進 JSON。沒有生圖工具就留 `null`：字族文和形近字會空著圖位，詞彙教材會改成無圖版並略過圖卡配對；漫畫一定要有圖。
+4. **插圖**：照 [references/images.md](references/images.md) 做。
+   - **先問老師用哪種方式**：Antigravity CLI（agy）、Codex CLI、Google Flow CLI，或都不用、由 AI 直接用 emoji＋SVG 畫。先查電腦裝了哪些再問；老師選的還沒裝，就帶老師安裝（同意才裝，登入由老師本人做）。
+   - **不要一格一張地生**：詞彙和形近字一次生 6 格、字族文故事和漫畫一次生 4 格的拼圖，再用 `scripts/split_grid.mjs` 裁開。開始前先報總共要生幾張拼圖。
+   - 畫面提示照 content-rules.md，不放學生姓名或個資；圖存在 `_data/img/`，路徑寫進 JSON（可直接寫 `.svg`）。裁完逐張看，不好的只補生那一格。
+   - 老師完全不要圖就留 `null`：字族文和形近字會空著圖位，詞彙教材會改成無圖版並略過圖卡配對；漫畫一定要有圖。
 5. **排版**：
    ```bash
    node scripts/build_zizu.mjs   _data/zizu_喜.json   <輸出資料夾> [--teacher]
@@ -51,4 +55,4 @@ npm install
 - 字族文、形近字的注音靠「注音芫荽」字型：字族表的大字會先畫成圖片再放進 Word，所以 Word 端不用裝字型；形近字 PDF 已把字型嵌進去。
 - 破音字：字型預設讀音不對時，在該字的 JSON 加 `"vs": 1`（第二個讀音）、`2`…，重跑後看圖確認。
 - 一份字族文控制在 2～3 頁、形近字一張 A4 橫式；字太多就拆成兩份。
-- 這個 skill 只產生離線紙本檔案，不會上傳或連到任何網站。
+- 教材檔案只在本機產生，不會上傳。用 agy、Codex 或 Flow 生圖時，提示詞會送到該服務，所以提示詞只寫畫面描述。

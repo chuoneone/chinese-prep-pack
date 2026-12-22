@@ -7,7 +7,7 @@ import {
   Document, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, Footer, PageNumber, Packer,
   WidthType, BorderStyle, AlignmentType, HeadingLevel, TableLayoutType, VerticalAlign, HeightRule,
 } from 'docx';
-import { readJson, resolveFrom, safeName, imageSize, bpmfGlyphPng, balancedSlots, seedOf, seededShuffle, correctIsUniqueLongest } from './lib/common.mjs';
+import { readJson, resolveFrom, ensureRaster, safeName, imageSize, bpmfGlyphPng, balancedSlots, seedOf, seededShuffle, correctIsUniqueLongest } from './lib/common.mjs';
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('--')));
@@ -139,7 +139,7 @@ function build(teacher) {
 
   function storyBlocks() {
     const blocks = [partHeading(`字族文：讀一讀，找出「${root}」家族的字`)];
-    const imgPath = resolveFrom(jsonPath, data.image);
+    const imgPath = ensureRaster(resolveFrom(jsonPath, data.image));
     if (imgPath && fs.existsSync(imgPath)) {
       const buf = fs.readFileSync(imgPath);
       const { w, h, type } = imageSize(buf);

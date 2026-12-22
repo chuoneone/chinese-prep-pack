@@ -189,5 +189,20 @@ export function htmlToPng(htmlFile, pngFile, width, height) {
   if (!fs.existsSync(pngFile)) throw new Error('PNG 沒有產生：' + pngFile);
 }
 
+// SVG 插圖（AI 用 emoji＋SVG 畫的）→ 同名 PNG，Word 才能放；已轉過且比 SVG 新就直接用
+export function ensureRaster(p) {
+  if (!p || !/\.svg$/i.test(p) || !fs.existsSync(p)) return p;
+  const png = p.replace(/\.svg$/i, '.png');
+  if (fs.existsSync(png) && fs.statSync(png).mtimeMs >= fs.statSync(p).mtimeMs) return png;
+  const svg = fs.readFileSync(p, 'utf8');
+  const vb = svg.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+  const w = Math.round(Number(vb?.[1] || svg.match(/\swidth\s*=\s*["']([\d.]+)/i)?.[1] || 512));
+  const h = Math.round(Number(vb?.[2] || svg.match(/\sheight\s*=\s*["']([\d.]+)/i)?.[1] || 512));
+  const html = p.replace(/\.svg$/i, '.__render.html');
+  fs.writeFileSync(html, `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:#fff}img{display:block;width:${w}px;height:${h}px}</style></head><body><img src="${pathToFileURL(p).href}"></body></html>`, 'utf8');
+  try { htmlToPng(html, png, w, h); } finally { fs.rmSync(html, { force: true }); }
+  return png;
+}
+
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const fontUrl = (file) => pathToFileURL(requireFont(file)).href;

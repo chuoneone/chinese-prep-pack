@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Document, Packer, Paragraph, Table, TableRow, TableCell, WidthType, TextRun, ImageRun, VerticalAlign, AlignmentType, BorderStyle } from 'docx';
-import { readJson, resolveFrom, safeName, imageSize, tianGridPng, seededShuffle, seedOf, balancedSlots, charLen, correctIsUniqueLongest } from './lib/common.mjs';
+import { readJson, resolveFrom, ensureRaster, safeName, imageSize, tianGridPng, seededShuffle, seedOf, balancedSlots, charLen, correctIsUniqueLongest } from './lib/common.mjs';
 
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const [jsonPath, outDirArg] = args;
@@ -24,7 +24,7 @@ const seed = seedOf((data.title || '') + cards.map((c) => c.text).join(''));
 
 // 圖片
 const imageOf = (c) => {
-  const p = resolveFrom(jsonPath, c.image);
+  const p = ensureRaster(resolveFrom(jsonPath, c.image));
   if (p && fs.existsSync(p)) return fs.readFileSync(p);
   if (c.image) warnings.push(`找不到「${c.text}」的圖片：${c.image}`);
   return null;
