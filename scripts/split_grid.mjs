@@ -53,7 +53,7 @@ for (let ry = 0; ry < rows; ry++) {
     const tctx = tile.getContext('2d');
     tctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
     const bx = trimBox(tctx, sw, sh);
-    const pad = Math.round(Math.max(bx.w, bx.h) * 0.04);
+    const pad = square ? Math.round(Math.max(bx.w, bx.h) * 0.04) : 0;
     let ow = bx.w + pad * 2, oh = bx.h + pad * 2;
     if (square) ow = oh = Math.max(ow, oh);
     const out = createCanvas(ow, oh);

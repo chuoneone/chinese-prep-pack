@@ -143,8 +143,9 @@ function build(teacher) {
     if (imgPath && fs.existsSync(imgPath)) {
       const buf = fs.readFileSync(imgPath);
       const { w, h, type } = imageSize(buf);
-      const width = 400;
-      blocks.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 60, after: 120 }, children: [new ImageRun({ type, data: buf, transformation: { width, height: Math.min(Math.round(width * h / w), 420) } })] }));
+      const maxH = 215; // 圖太高會把題目擠到第 4 頁
+      const width = Math.min(400, Math.round(maxH * w / h));
+      blocks.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 60, after: 120 }, children: [new ImageRun({ type, data: buf, transformation: { width, height: Math.round(width * h / w) } })] }));
     } else if (data.image) warnings.push('找不到故事插圖：' + data.image);
     blocks.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 60, after: 100 }, children: [run(data.storyTitle || `${root}的故事`, { bold: true, size: 30 })] }));
     const lines = String(data.story || '').split('\n');

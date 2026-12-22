@@ -21,7 +21,6 @@ const pages = [];
 for (let i = 0; i < panels.length; i += perPage) pages.push(panels.slice(i, i + perPage));
 const warnings = [];
 const iansui = findFont('Iansui-Regular.ttf');
-const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 
 const css = `
 ${iansui ? `@font-face { font-family: 'Iansui'; src: url('${pathToFileURL(iansui).href}'); }` : ''}
@@ -55,7 +54,7 @@ const pageHTML = (list, p) => `
       return `<div class="panel"><div class="pic">${img && fs.existsSync(img) ? `<img src="${pathToFileURL(img).href}" alt="">` : ''}<span class="num">${idx + 1}</span></div><div class="cap">${esc(pn.text)}</div></div>`;
     }).join('')}
   </div>
-  <div class="foot"><span>${esc(data.footerLeft ?? '依格號閱讀，從左到右、由上往下。')}</span><span>${esc(data.footerRight ?? `${CIRCLED[p * perPage] || ''} 至 ${CIRCLED[Math.min((p + 1) * perPage, panels.length) - 1] || ''} 對照課文`)}</span></div>
+  <div class="foot"><span>${esc(data.footerLeft ?? '依格號閱讀，從左到右、由上往下。')}</span><span>${esc(data.footerRight ?? `第 ${p * perPage + 1}～${Math.min((p + 1) * perPage, panels.length)} 格對照課文`)}</span></div>
 </section>`;
 const doc = (body) => `<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><style>${css}</style></head><body>${body}</body></html>`;
 

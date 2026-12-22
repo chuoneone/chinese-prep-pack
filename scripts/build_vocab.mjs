@@ -76,6 +76,8 @@ const quizQuestions = quizOrder.map((card, k) => {
   return { num: k + 1, stem, options, answerLabel: LABELS[quizSlots[k]] };
 });
 const wordBank = seededShuffle(cards, seed + 2).map((c) => c.text);
+// 破音字："vs": { "度": 1 } → 該字改用注音字型的第 2 個讀音
+const withReading = (c) => Array.from(c.text).map((ch) => (c.vs && c.vs[ch] ? ch + String.fromCodePoint(0xE01E0 + c.vs[ch]) : ch)).join('');
 const clozeOf = (c) => String(c.sentence || '').split(c.text).join('_'.repeat(charLen(c.text) * 5));
 for (const c of cards) if (!(c.sentence || '').includes(c.text)) warnings.push(`「${c.text}」的例句沒有包含這個詞，圖卡造句挖不了空`);
 
@@ -102,7 +104,7 @@ function flashcard() {
     const img = buf
       ? new Paragraph({ children: [new ImageRun({ type: imageSize(buf).type, data: buf, transformation: { width: 140, height: 140 } })], alignment: AlignmentType.CENTER })
       : new Paragraph({ children: [t('[圖]', { size: 28, color: '999999' })], alignment: AlignmentType.CENTER });
-    const wordP = new Paragraph({ children: [new TextRun({ text: c.text, size: 36, font: WORD_FONT, bold: true })], alignment: AlignmentType.CENTER, border: { bottom: { color: '000000', space: 15, size: 6, style: BorderStyle.SINGLE } }, spacing: { before: 200, after: 200 } });
+    const wordP = new Paragraph({ children: [new TextRun({ text: withReading(c), size: 36, font: WORD_FONT, bold: true })], alignment: AlignmentType.CENTER, border: { bottom: { color: '000000', space: 15, size: 6, style: BorderStyle.SINGLE } }, spacing: { before: 200, after: 200 } });
     const gridRuns = [];
     Array.from(c.text).forEach((_, i, arr) => { gridRuns.push(new ImageRun({ type: 'png', data: grid, transformation: { width: 68, height: 50 } })); if (i < arr.length - 1) gridRuns.push(new TextRun({ text: ' ' })); });
     const wordCell = new TableCell({ children: [wordP, new Paragraph({ children: gridRuns, alignment: AlignmentType.CENTER, spacing: { before: 300, after: 200 } })], width: { size: withImages ? 30 : 40, type: WidthType.PERCENTAGE }, verticalAlign: VerticalAlign.CENTER, margins: m });
