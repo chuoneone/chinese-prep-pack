@@ -27,7 +27,7 @@ npm install
 
 ## 流程
 
-1. **讀課文**：讀使用者給的備課用書、課本或貼上的課文，找出生字表、注釋與全文。沒有課文就先問，不要憑記憶寫課文。
+1. **讀課文**：讀使用者給的備課用書、課本或貼上的課文，找出生字表、注釋與全文（Windows 的 .doc 可用 `scripts/tools/doc2txt.ps1` 轉成文字）。沒有課文就先問，不要憑記憶寫課文。
 2. **列清單給老師確認**（一次列完，等老師說可以再做）：
    - 字族文：要做哪幾個核心字，各配哪些家族字
    - 形近字：要做哪幾組（字根＋字群）
@@ -43,7 +43,7 @@ npm install
    node scripts/build_vocab.mjs  _data/vocab.json    <輸出資料夾>
    node scripts/build_comic.mjs  _data/comic.json    <輸出資料夾>
    ```
-6. **檢查**：腳本印出的 `⚠` 一定要處理（故事漏用家族字、例句沒挖空、空格數和答案數不符、正解唯一最長…），改 JSON 重跑。再把成品轉成圖片看一次：Word 可用 Word／LibreOffice 轉 PDF，PDF 用 PyMuPDF 轉 PNG。核對注音、破音字讀音（`vs`）、圖文是否對應。
+6. **檢查**：腳本印出的 `⚠` 一定要處理（故事漏用家族字、例句沒挖空、空格數和答案數不符、正解唯一最長…），改 JSON 重跑。再把成品轉成圖片看一次：Windows 用 `scripts/tools/docx2pdf.ps1` 叫 Word 轉 PDF（其他系統用 LibreOffice），PDF 用 PyMuPDF 轉 PNG。核對注音、破音字讀音（`vs`）、圖文是否對應。
 7. **交付**：列出每個檔案的路徑與內容摘要（幾個字、幾題、幾頁）。`_data/` 留著，之後要改題目可以直接改 JSON 重跑。
 
 ## 注意
